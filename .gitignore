@@ -1,0 +1,5 @@
+# Salidas generadas al probar los scripts
+*.log
+informes/
+copias/
+.DS_Store
