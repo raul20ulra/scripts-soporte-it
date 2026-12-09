@@ -1,0 +1,74 @@
+name: Pruebas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  bash:
+    name: Bash · ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar shellcheck y bats
+        run: |
+          if [ "$RUNNER_OS" = "macOS" ]; then
+            brew install shellcheck bats-core
+          else
+            sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck bats
+          fi
+
+      - name: Análisis estático (shellcheck)
+        run: shellcheck -x bash/*.sh bash/lib/*.sh
+
+      - name: Pruebas (bats)
+        run: bats tests/
+
+      - name: Informe de este equipo
+        run: ./bash/informe-equipo.sh --anonimo
+
+  powershell:
+    name: PowerShell · ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar Pester y PSScriptAnalyzer
+        run: |
+          Set-PSRepository PSGallery -InstallationPolicy Trusted
+          Install-Module Pester -MinimumVersion 5.5 -Scope CurrentUser -SkipPublisherCheck
+          Install-Module PSScriptAnalyzer -Scope CurrentUser
+
+      - name: Análisis estático (PSScriptAnalyzer)
+        run: |
+          $avisos = Invoke-ScriptAnalyzer -Path ./powershell -Recurse -Settings ./PSScriptAnalyzerSettings.psd1
+          $avisos | Format-Table -AutoSize
+          if ($avisos) { exit 1 }
+
+      - name: Pruebas (Pester)
+        run: |
+          $c = New-PesterConfiguration
+          $c.Run.Path = './tests/powershell'
+          $c.Run.Exit = $true
+          $c.Output.Verbosity = 'Detailed'
+          Invoke-Pester -Configuration $c
+
+      - name: Informe de este equipo (solo Windows)
+        if: runner.os == 'Windows'
+        run: ./powershell/Informe-Equipo.ps1 -Anonimo
