@@ -1,0 +1,18 @@
+$ ./bash/diagnostico-red.sh
+Diagnóstico de red · 2026-12-09 18:30
+
+[  OK ] IP local             en0 · 192.168.1.20
+[  OK ] Puerta de enlace     192.168.1.1 responde
+[  OK ] Internet (IP)        1.1.1.1 responde
+[  OK ] DNS                  www.wikipedia.org → 185.15.58.224 (servidores: 192.168.1.1)
+[  OK ] HTTPS                https://www.wikipedia.org responde (200)
+
+Diagnóstico: la conexión funciona en todos los tramos.
+
+$ ./bash/diagnostico-red.sh --dominio example.com     # dominio filtrado en esa red
+...
+[  OK ] DNS                  example.com → 104.20.23.154 (servidores: 192.168.1.1)
+[FALLO] HTTPS                https://example.com no responde (código 000)
+
+Diagnóstico: hay Internet y DNS, pero no carga la web por HTTPS.
+Revisar proxy, cortafuegos, fecha y hora del equipo o el filtrado de contenidos.
