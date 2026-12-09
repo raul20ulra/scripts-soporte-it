@@ -93,10 +93,10 @@ Lee un CSV con `Nombre, Apellido, Departamento, Grupo` ([ejemplo con datos ficti
 
 ```powershell
 .\powershell\Nuevos-Usuarios.ps1 -Csv .\powershell\ejemplos\usuarios.csv -WhatIf   # simulación
-.\powershell\Nuevos-Usuarios.ps1 -Csv .\usuarios.csv -ExportarCredenciales .\claves.csv
+.\powershell\Nuevos-Usuarios.ps1 -Csv .\usuarios.csv -ArchivoClaves .\claves.csv
 ```
 
-Necesita una consola de administrador. Las contraseñas solo se guardan si se pide `-ExportarCredenciales`: ese archivo hay que entregarlo por un canal seguro y borrarlo después.
+Necesita una consola de administrador. Las contraseñas solo se guardan si se pide `-ArchivoClaves`: ese archivo hay que entregarlo por un canal seguro y borrarlo después.
 
 ## Pruebas
 

@@ -10,13 +10,13 @@
     Admite -WhatIf para ver lo que haría sin crear nada. Necesita ejecutarse
     como administrador para crear cuentas de verdad.
 
-    Las contraseñas solo se escriben si se indica -ExportarCredenciales; ese
+    Las contraseñas solo se escriben si se indica -ArchivoClaves; ese
     archivo hay que entregarlo por un canal seguro y borrarlo después.
 
 .PARAMETER Csv
     Ruta del CSV. Ver powershell/ejemplos/usuarios.csv (datos ficticios).
 
-.PARAMETER ExportarCredenciales
+.PARAMETER ArchivoClaves
     Ruta de un CSV donde guardar usuario y contraseña temporal.
 
 .EXAMPLE
@@ -28,7 +28,7 @@ param(
     [ValidateScript({ Test-Path $_ -PathType Leaf })]
     [string]$Csv,
 
-    [string]$ExportarCredenciales
+    [string]$ArchivoClaves
 )
 
 Set-StrictMode -Version Latest
@@ -131,8 +131,8 @@ if ($MyInvocation.InvocationName -ne '.') {
     }
 
     $resumen | Select-Object Usuario, Nombre, Grupo | Format-Table -AutoSize
-    if ($ExportarCredenciales -and -not $WhatIfPreference) {
-        $resumen | Export-Csv -Path $ExportarCredenciales -NoTypeInformation -Encoding utf8
-        Write-Warning "Contraseñas temporales guardadas en $ExportarCredenciales. Entrégalas por un canal seguro y borra el archivo."
+    if ($ArchivoClaves -and -not $WhatIfPreference) {
+        $resumen | Export-Csv -Path $ArchivoClaves -NoTypeInformation -Encoding utf8
+        Write-Warning "Contraseñas temporales guardadas en $ArchivoClaves. Entrégalas por un canal seguro y borra el archivo."
     }
 }
