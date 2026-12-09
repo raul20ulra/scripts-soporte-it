@@ -45,7 +45,7 @@ setup() {
   [ ! -e "$HOME/.local/share/Trash/files/doc.txt" ]
 }
 
-@test "--dias decide la antigüedad: un archivo de hace 3 días" {
+@test "--dias decide la antigüedad: archivo modificado hace 72 horas" {
   # Fecha relativa portable (date -v es BSD y date -d es GNU): perl está en ambos.
   perl -e 'utime(time - 3 * 86400, time - 3 * 86400, $ARGV[0])' "$HOME/.cache/app/nuevo.bin"
   run "$SCRIPT" --aplicar            # por defecto, 7 días: se conserva

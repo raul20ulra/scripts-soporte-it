@@ -9,7 +9,7 @@ setup() { . "$BATS_TEST_DIRNAME/../bash/lib/comun.sh"; }
   [ "$(bytes_legibles 17179869184)" = "16.0 GB" ]
 }
 
-@test "segundos_legibles: minutos, horas y días" {
+@test "segundos_legibles: pasa segundos a d, h y min" {
   [ "$(segundos_legibles 120)" = "2 min" ]
   [ "$(segundos_legibles 3660)" = "1 h 1 min" ]
   [ "$(segundos_legibles 90000)" = "1 d 1 h 0 min" ]
