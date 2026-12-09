@@ -141,7 +141,7 @@ EOF_DF
 
 # ---------- Salida ----------
 pintar_texto() {
-  printf '%s' "$DATOS" | awk -F'|' '
+  printf '%s' "$DATOS" | LC_ALL=C awk -F'|' '
     NF < 3 { next }
     $1 != seccion { if (seccion != "") print ""; seccion = $1; print "== " seccion " ==" }
     {

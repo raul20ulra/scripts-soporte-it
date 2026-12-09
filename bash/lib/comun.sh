@@ -50,3 +50,13 @@ segundos_legibles() {
 
 # Fecha y hora para nombres de archivo: 2026-12-09_1830
 marca_tiempo() { date '+%Y-%m-%d_%H%M'; }
+
+# Escribe un texto rellenado con espacios hasta un ancho en CARACTERES (no bytes),
+# para que las columnas cuadren con acentos. LC_ALL=C fuerza a cualquier awk
+# (BSD, gawk o mawk) a contar bytes; se restan los de continuación UTF-8 (\200-\277).
+rellenar() {
+  LC_ALL=C awk -v t="$1" -v w="$2" 'BEGIN {
+    c = t; extra = gsub(/[\200-\277]/, "", c); n = length(t) - extra
+    printf "%s%*s", t, (w > n ? w - n : 0), ""
+  }'
+}
